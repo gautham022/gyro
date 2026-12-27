@@ -3,7 +3,7 @@ import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import ImageUploader from '../components/ImageUploader'
 import { estimateDepth } from '../services/depthEstimator'
-import { removeBackground } from '../services/backgroundRemover'
+import { removeBackgroundLocal } from '../services/modnet'
 
 type Source = { dataUrl: string; file: File }
 
@@ -42,11 +42,12 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
     if (!source) return
     setBusy(true); setError(null); setStatus('Removing background…')
     try {
-      const removed = await removeBackground(source.file)
+      const { removeBackgroundLocal } = await import('../services/modnet')
+      const removed = await removeBackgroundLocal(source.dataUrl)
       await wait(200)
       await processImage(removed)
     } catch {
-      setError('Background removal needs the backgroundremover server (set VITE_BACKGROUND_API_URL).')
+      setError('Background removal needs WebGPU and a compatible browser.')
       setBusy(false); setStatus(null)
     }
   }
@@ -67,7 +68,7 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
               </p>
               <div className="mt-6 space-y-2 text-sm text-[#8b98ad]">
                 <p className="flex gap-2"><span className="text-[#a1a7b0]">01</span> Choose JPG, PNG or WebP (max 10 MB).</p>
-                <p className="flex gap-2"><span className="text-[#a1a7b0]">02</span> Optionally remove the background.</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">02</span> Optionally remove the background locally with MODNet (WebGPU).</p>
                 <p className="flex gap-2"><span className="text-[#a1a7b0]">03</span> Generate and explore with gyroscope or mouse.</p>
               </div>
             </div>
@@ -119,7 +120,7 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 p-8 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-display text-2xl font-semibold">Privacy by design</h2>
-            <p className="mt-2 max-w-xl text-sm text-[#8b98ad]">By default, images are processed locally in your browser. If you use Remove background, the file is sent to your configured backgroundremover server. No account is required.</p>
+            <p className="mt-2 max-w-xl text-sm text-[#8b98ad]">By default, images are processed locally in your browser and never leave your device. No account is required.</p>
           </div>
           <button onClick={() => document.getElementById('experience')?.scrollIntoView()} className="btn-primary">Start now</button>
         </div>
