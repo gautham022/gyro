@@ -2,7 +2,7 @@ export default function Hero() {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 grid-fade" />
-      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-primary/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -top-40 left-1/2 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-white/5 blur-[120px]" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[11px] uppercase tracking-[0.16em] text-white/70">
@@ -66,7 +66,7 @@ function HeroArt() {
         <path d="M0 230 C90 160 170 250 260 190 S380 140 400 190V300H0Z" fill="url(#b)" />
         <ellipse cx="120" cy="140" rx="70" ry="50" fill="none" stroke="#9db4d0" strokeOpacity="0.35" strokeWidth="1.5" />
         <ellipse cx="260" cy="120" rx="50" ry="36" fill="none" stroke="#9db4d0" strokeOpacity="0.25" strokeWidth="1.5" />
-        <circle cx="210" cy="175" r="26" fill="#05070f" opacity="0.7" />
+        <circle cx="210" cy="175" r="26" fill="#000000" opacity="0.7" />
         <path d="M40 260 L90 210 L140 260 Z" fill="#7c5cff" opacity="0.35" />
         <path d="M260 250 L320 200 L380 250 Z" fill="#4f8cff" opacity="0.3" />
       </g>

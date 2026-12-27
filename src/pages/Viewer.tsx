@@ -29,7 +29,7 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
   }
 
   return (
-    <div className="min-h-screen bg-[#05070f] px-4 py-5">
+    <div className="min-h-screen bg-black px-4 py-5">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button onClick={onReset} className="text-sm text-[#8b98ad] transition hover:text-white">← Back</button>
@@ -50,7 +50,7 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
           <div className="glass rounded-2xl p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <button onClick={enableMotion} disabled={!supported} className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#05070f] disabled:opacity-50">
+                <button onClick={enableMotion} disabled={!supported} className="rounded-full bg-white px-4 py-2 text-xs font-semibold text-black disabled:opacity-50">
                   {motion ? 'Motion enabled' : 'Enable motion'}
                 </button>
                 <button onClick={() => setMotion(false)} className="rounded-full border border-white/15 px-4 py-2 text-xs text-white/80 hover:border-white/30">Reset view</button>

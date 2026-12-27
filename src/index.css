@@ -4,10 +4,10 @@
 
 @layer base {
   :root {
-    --bg: #05070f;
-    --surface: #0b0f1a;
-    --surface-2: #111726;
-    --border: rgba(148, 163, 184, 0.14);
+    --bg: #000000;
+    --surface: #050505;
+    --surface-2: #0a0a0a;
+    --border: rgba(200, 208, 220, 0.14);
     --text: #e6edf7;
     --muted: #8b98ad;
     --primary: #4f8cff;
@@ -36,7 +36,7 @@
     backdrop-filter: blur(18px);
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#05070f] transition;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition;
     &:hover { @apply bg-[#dbe4f0]; }
   }
   .btn-ghost {
@@ -54,9 +54,17 @@
   }
   .glow-blue { box-shadow: 0 0 60px rgba(79, 140, 255, 0.18); }
   .grid-fade {
-    background-image: linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+    background-image:
+      linear-gradient(rgba(214, 222, 234, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(214, 222, 234, 0.16) 1px, transparent 1px);
+    background-size: 64px 64px;
+    animation: gridShift 14s linear infinite;
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 15%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 15%, transparent 80%);
+  }
+  @keyframes gridShift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 64px 64px, 64px 64px; }
   }
   .animate-float { animation: float 7s ease-in-out infinite; }
   .animate-float-delay { animation: float 9s ease-in-out 1.2s infinite; }
