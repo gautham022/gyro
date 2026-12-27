@@ -3,14 +3,16 @@ import Navbar from '../components/Navbar'
 import Hero from '../components/Hero'
 import ImageUploader from '../components/ImageUploader'
 import { estimateDepth } from '../services/depthEstimator'
+import { removeBackground } from '../services/backgroundRemover'
 
 export default function Home({ onGenerated }: { onGenerated: (img: string, dep: string) => void }) {
   const [status, setStatus] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [source, setSource] = useState<{ dataUrl: string; file: File } | null>(null)
 
   const handleFile = async (dataUrl: string, file: File) => {
-    setError(null); setStatus('Reading image…'); setBusy(true)
+    setError(null); setStatus('Reading image…'); setBusy(true); setSource({ dataUrl, file })
     try {
       await new Promise(r => setTimeout(r, 350))
       setStatus('Building depth map…')
@@ -20,6 +22,18 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
       onGenerated(dataUrl, depth)
       setStatus(null); setBusy(false)
     } catch { setError('Could not process this image. Try another file.'); setBusy(false); setStatus(null) }
+  }
+
+  const stripBackground = async () => {
+    if (!source) return
+    setBusy(true); setStatus('Removing background…'); setError(null)
+    try {
+      const removed = await removeBackground(source.file)
+      await handleFile(removed, source.file)
+    } catch {
+      setError('Background removal needs the backgroundremover server (set VITE_BACKGROUND_API_URL).')
+      setBusy(false); setStatus(null)
+    }
   }
 
   return (
@@ -37,13 +51,18 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
                 Add a photo, generate its depth map, and move through the result with a gyroscope or mouse. Your file stays in this browser.
               </p>
               <div className="mt-6 space-y-2 text-sm text-[#8b98ad]">
-                <p className="flex gap-2"><span className="text-primary">01</span> Choose JPG, PNG or WebP (max 10 MB).</p>
-                <p className="flex gap-2"><span className="text-primary">02</span> Let the local estimator build a depth map.</p>
-                <p className="flex gap-2"><span className="text-primary">03</span> Open the viewer and tilt or move.</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">01</span> Choose JPG, PNG or WebP (max 10 MB).</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">02</span> Let the local estimator build a depth map.</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">03</span> Open the viewer and tilt or move.</p>
               </div>
             </div>
             <div className="border-t border-white/10 p-8 sm:p-12 lg:border-l lg:border-t-0">
               <ImageUploader onFile={handleFile} />
+              {source && !busy && (
+                <button onClick={stripBackground} className="mt-3 w-full rounded-full border border-white/15 px-4 py-2.5 text-xs text-white/80 transition hover:border-white/30 hover:text-white">
+                  Remove background first
+                </button>
+              )}
               {busy && (
                 <div className="mt-4">
                   <div className="flex items-center justify-between text-xs text-[#8b98ad]"><span>{status}</span></div>
@@ -67,7 +86,7 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
               ['03', 'Explore it', 'Gyroscope or mouse parallax moves the camera; reset returns to the neutral view.'],
             ].map(([n, t, d]) => (
               <div key={n} className="rounded-2xl border border-white/10 p-6">
-                <span className="text-xs font-semibold tracking-[0.2em] text-primary">{n}</span>
+                <span className="text-xs font-semibold tracking-[0.2em] text-[#a1a7b0]">{n}</span>
                 <h3 className="mt-4 font-display text-xl font-semibold">{t}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#8b98ad]">{d}</p>
               </div>
