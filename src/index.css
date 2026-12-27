@@ -2,5 +2,71 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { color-scheme: dark; }
-body { margin: 0; font-family: Inter, system-ui, sans-serif; }
+@layer base {
+  :root {
+    --bg: #05070f;
+    --surface: #0b0f1a;
+    --surface-2: #111726;
+    --border: rgba(148, 163, 184, 0.14);
+    --text: #e6edf7;
+    --muted: #8b98ad;
+    --primary: #4f8cff;
+    --primary-2: #7c5cff;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(79, 140, 255, 0.35); }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.012));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#05070f] transition;
+    &:hover { @apply bg-[#dbe4f0]; }
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white/80 transition hover:border-white/30 hover:text-white;
+  }
+  .label { @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8b98ad]; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(180deg, #ffffff 0%, #9db4d0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-blue { box-shadow: 0 0 60px rgba(79, 140, 255, 0.18); }
+  .grid-fade {
+    background-image: linear-gradient(rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.08) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 75%);
+  }
+  .animate-float { animation: float 7s ease-in-out infinite; }
+  .animate-float-delay { animation: float 9s ease-in-out 1.2s infinite; }
+  .animate-pulse-soft { animation: pulseSoft 4s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14px) rotate(1deg); }
+  }
+  @keyframes pulseSoft {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+}
