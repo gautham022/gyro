@@ -62,9 +62,6 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
               <label className="block text-xs text-[#8b98ad]">Sensitivity
                 <input type="range" min="0.2" max="2" step="0.1" value={sensitivity} onChange={e => setSensitivity(+e.target.value)} className="mt-2 w-full accent-white/70" />
               </label>
-              <div className="block text-xs text-[#8b98ad]">Depth intensity
-                <span className="mt-2 block rounded-lg border border-white/10 px-3 py-2 text-sm text-white/80">0 (fixed)</span>
-              </div>
             </div>
             <label className="mt-4 flex items-center gap-2 text-xs text-[#8b98ad]">
               <input type="checkbox" checked={mouseEnabled} onChange={e => setMouseEnabled(e.target.checked)} /> Enable mouse / touch controls
