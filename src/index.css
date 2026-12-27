@@ -10,8 +10,8 @@
     --border: rgba(200, 208, 220, 0.14);
     --text: #e6edf7;
     --muted: #8b98ad;
-    --primary: #4f8cff;
-    --primary-2: #7c5cff;
+    --primary: #a1a7b0;
+    --primary-2: #6b7280;
   }
   html { scroll-behavior: smooth; }
   body {
@@ -52,7 +52,7 @@
     background-clip: text;
     color: transparent;
   }
-  .glow-blue { box-shadow: 0 0 60px rgba(79, 140, 255, 0.18); }
+  .glow-blue { box-shadow: 0 0 60px rgba(200, 208, 220, 0.14); }
   .grid-fade {
     background-image:
       linear-gradient(rgba(214, 222, 234, 0.16) 1px, transparent 1px),

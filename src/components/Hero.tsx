@@ -58,8 +58,8 @@ function HeroArt() {
   return (
     <svg viewBox="0 0 400 300" className="h-auto w-full" role="img" aria-label="Abstract depth illustration">
       <defs>
-        <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#2b4a86" /><stop offset="100%" stopColor="#1b2a45" /></linearGradient>
-        <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#7c5cff" stopOpacity="0.7" /><stop offset="100%" stopColor="#4f8cff" stopOpacity="0.1" /></linearGradient>
+        <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#6b7280" /><stop offset="100%" stopColor="#3a3f47" /></linearGradient>
+        <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#9aa4b2" stopOpacity="0.7" /><stop offset="100%" stopColor="#a1a7b0" stopOpacity="0.1" /></linearGradient>
       </defs>
       <rect width="400" height="300" fill="url(#a)" />
       <g opacity="0.9">
@@ -67,8 +67,8 @@ function HeroArt() {
         <ellipse cx="120" cy="140" rx="70" ry="50" fill="none" stroke="#9db4d0" strokeOpacity="0.35" strokeWidth="1.5" />
         <ellipse cx="260" cy="120" rx="50" ry="36" fill="none" stroke="#9db4d0" strokeOpacity="0.25" strokeWidth="1.5" />
         <circle cx="210" cy="175" r="26" fill="#000000" opacity="0.7" />
-        <path d="M40 260 L90 210 L140 260 Z" fill="#7c5cff" opacity="0.35" />
-        <path d="M260 250 L320 200 L380 250 Z" fill="#4f8cff" opacity="0.3" />
+        <path d="M40 260 L90 210 L140 260 Z" fill="#9aa4b2" opacity="0.35" />
+        <path d="M260 250 L320 200 L380 250 Z" fill="#a1a7b0" opacity="0.3" />
       </g>
       <rect width="400" height="300" fill="url(#b)" opacity="0.25" />
     </svg>

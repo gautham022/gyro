@@ -7,7 +7,6 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
   const { orientation, requestPermission, permission, supported } = useDeviceOrientation()
   const [motion, setMotion] = useState(false)
   const [sensitivity, setSensitivity] = useState(1)
-  const [intensity, setIntensity] = useState(0.6)
   const [mouseEnabled, setMouseEnabled] = useState(true)
   const [showOriginal, setShowOriginal] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
@@ -43,7 +42,7 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
         </div>
 
         <div ref={ref} className="mt-4 h-[60vh] overflow-hidden rounded-2xl border border-white/10">
-          <DepthViewer image={image} depth={depth} intensity={intensity} offset={{ x, y }} />
+          <DepthViewer image={image} depth={depth} intensity={0} offset={{ x, y }} />
         </div>
 
         <div className="mt-4 grid gap-3 md:grid-cols-[1.4fr_1fr]">
@@ -61,11 +60,11 @@ export default function Viewer({ image, depth, onReset }: { image: string; depth
             </div>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               <label className="block text-xs text-[#8b98ad]">Sensitivity
-                <input type="range" min="0.2" max="2" step="0.1" value={sensitivity} onChange={e => setSensitivity(+e.target.value)} className="mt-2 w-full accent-[#4f8cff]" />
+                <input type="range" min="0.2" max="2" step="0.1" value={sensitivity} onChange={e => setSensitivity(+e.target.value)} className="mt-2 w-full accent-white/70" />
               </label>
-              <label className="block text-xs text-[#8b98ad]">Depth intensity
-                <input type="range" min="0" max="2" step="0.1" value={intensity} onChange={e => setIntensity(+e.target.value)} className="mt-2 w-full accent-[#4f8cff]" />
-              </label>
+              <div className="block text-xs text-[#8b98ad]">Depth intensity
+                <span className="mt-2 block rounded-lg border border-white/10 px-3 py-2 text-sm text-white/80">0 (fixed)</span>
+              </div>
             </div>
             <label className="mt-4 flex items-center gap-2 text-xs text-[#8b98ad]">
               <input type="checkbox" checked={mouseEnabled} onChange={e => setMouseEnabled(e.target.checked)} /> Enable mouse / touch controls
