@@ -5,31 +5,46 @@ import ImageUploader from '../components/ImageUploader'
 import { estimateDepth } from '../services/depthEstimator'
 import { removeBackground } from '../services/backgroundRemover'
 
+type Source = { dataUrl: string; file: File }
+
 export default function Home({ onGenerated }: { onGenerated: (img: string, dep: string) => void }) {
+  const [source, setSource] = useState<Source | null>(null)
   const [status, setStatus] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [source, setSource] = useState<{ dataUrl: string; file: File } | null>(null)
 
-  const handleFile = async (dataUrl: string, file: File) => {
-    setError(null); setStatus('Reading image…'); setBusy(true); setSource({ dataUrl, file })
-    try {
-      await new Promise(r => setTimeout(r, 350))
-      setStatus('Building depth map…')
-      const depth = await estimateDepth(dataUrl)
-      setStatus('Preparing 3D surface…')
-      await new Promise(r => setTimeout(r, 250))
-      onGenerated(dataUrl, depth)
-      setStatus(null); setBusy(false)
-    } catch { setError('Could not process this image. Try another file.'); setBusy(false); setStatus(null) }
+  const wait = (ms: number) => new Promise(r => setTimeout(r, ms))
+
+  const processImage = async (dataUrl: string) => {
+    setStatus('Building depth map…')
+    await wait(200)
+    const depth = await estimateDepth(dataUrl)
+    setStatus('Preparing 3D surface…')
+    await wait(200)
+    onGenerated(dataUrl, depth)
+  }
+
+  const handleFile = (dataUrl: string, file: File) => {
+    setError(null)
+    setSource({ dataUrl, file })
+    setStatus(null)
+  }
+
+  const generate = async () => {
+    if (!source) return
+    setBusy(true); setError(null)
+    try { await processImage(source.dataUrl) }
+    catch { setError('Could not process this image. Try another file.') }
+    finally { setBusy(false); setStatus(null) }
   }
 
   const stripBackground = async () => {
     if (!source) return
-    setBusy(true); setStatus('Removing background…'); setError(null)
+    setBusy(true); setError(null); setStatus('Removing background…')
     try {
       const removed = await removeBackground(source.file)
-      await handleFile(removed, source.file)
+      await wait(200)
+      await processImage(removed)
     } catch {
       setError('Background removal needs the backgroundremover server (set VITE_BACKGROUND_API_URL).')
       setBusy(false); setStatus(null)
@@ -48,25 +63,30 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
               <p className="label">Workspace</p>
               <h2 className="mt-3 font-display text-3xl font-semibold">Upload your image</h2>
               <p className="mt-3 text-sm leading-relaxed text-[#8b98ad]">
-                Add a photo, generate its depth map, and move through the result with a gyroscope or mouse. Your file stays in this browser.
+                Add a photo, optionally remove its background, then generate the 3D experience. Your file stays in this browser.
               </p>
               <div className="mt-6 space-y-2 text-sm text-[#8b98ad]">
                 <p className="flex gap-2"><span className="text-[#a1a7b0]">01</span> Choose JPG, PNG or WebP (max 10 MB).</p>
-                <p className="flex gap-2"><span className="text-[#a1a7b0]">02</span> Let the local estimator build a depth map.</p>
-                <p className="flex gap-2"><span className="text-[#a1a7b0]">03</span> Open the viewer and tilt or move.</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">02</span> Optionally remove the background.</p>
+                <p className="flex gap-2"><span className="text-[#a1a7b0]">03</span> Generate and explore with gyroscope or mouse.</p>
               </div>
             </div>
             <div className="border-t border-white/10 p-8 sm:p-12 lg:border-l lg:border-t-0">
               <ImageUploader onFile={handleFile} />
-              {source && !busy && (
-                <button onClick={stripBackground} className="mt-3 w-full rounded-full border border-white/15 px-4 py-2.5 text-xs text-white/80 transition hover:border-white/30 hover:text-white">
-                  Remove background first
-                </button>
+              {source && (
+                <div className="mt-3 flex flex-col gap-2">
+                  <button onClick={generate} disabled={busy} className="btn-primary w-full disabled:opacity-50">
+                    {busy ? 'Processing…' : 'Generate 3D Experience'}
+                  </button>
+                  <button onClick={stripBackground} disabled={busy} className="btn-ghost w-full disabled:opacity-50">
+                    Remove background first
+                  </button>
+                </div>
               )}
               {busy && (
                 <div className="mt-4">
                   <div className="flex items-center justify-between text-xs text-[#8b98ad]"><span>{status}</span></div>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/3 animate-pulse-soft rounded-full bg-primary" /></div>
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10"><div className="h-full w-1/3 animate-pulse-soft rounded-full bg-[#a1a7b0]" /></div>
                 </div>
               )}
               {error && <p className="mt-3 text-xs text-[#ff7a7a]">{error}</p>}
@@ -99,7 +119,7 @@ export default function Home({ onGenerated }: { onGenerated: (img: string, dep: 
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 p-8 sm:flex-row sm:items-center">
           <div>
             <h2 className="font-display text-2xl font-semibold">Privacy by design</h2>
-            <p className="mt-2 max-w-xl text-sm text-[#8b98ad]">Images are processed locally in your browser. There is no upload step and no account.</p>
+            <p className="mt-2 max-w-xl text-sm text-[#8b98ad]">By default, images are processed locally in your browser. If you use Remove background, the file is sent to your configured backgroundremover server. No account is required.</p>
           </div>
           <button onClick={() => document.getElementById('experience')?.scrollIntoView()} className="btn-primary">Start now</button>
         </div>
